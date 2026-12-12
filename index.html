@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Digit Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header>
+            <div class="eyebrow">AI / MACHINE LEARNING PROJECT</div>
+            <h1>Handwritten Digit <span>Recognition</span></h1>
+            <p class="subtitle">Draw a digit and let the AI predict what it is.</p>
+        </header>
+
+        <section class="workspace">
+            <div class="draw-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Draw here</h2>
+                        <p>Use your mouse or finger to draw a number from 0 to 9.</p>
+                    </div>
+                    <span class="status-dot">● Ready</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="drawingCanvas" width="280" height="280"
+                            aria-label="Drawing area"></canvas>
+                </div>
+                <div class="actions">
+                    <button id="clearBtn" class="secondary">Clear</button>
+                    <button id="predictBtn" class="primary">Recognize digit <span>→</span></button>
+                </div>
+                <p id="message" class="message" aria-live="polite">Your drawing stays on this page.</p>
+            </div>
+
+            <div class="result-panel">
+                <div class="result-label">AI PREDICTION</div>
+                <div id="digitResult" class="digit-result">?</div>
+                <h2 id="resultTitle">Waiting for a drawing</h2>
+                <p id="resultText">Your predicted digit will appear here.</p>
+                <div class="confidence">
+                    <div class="confidence-top">
+                        <span>Confidence</span>
+                        <strong id="confidenceValue">—</strong>
+                    </div>
+                    <div class="progress"><div id="confidenceBar"></div></div>
+                </div>
+                <div class="tip">TIP <span>Write one large digit in the center of the drawing box.</span></div>
+            </div>
+        </section>
+        <footer>Powered by Python · TensorFlow · Flask</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
